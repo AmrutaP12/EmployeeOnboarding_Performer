@@ -1,0 +1,87 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="InitializeReportTable" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Returns an empty onboarding report DataTable with the required columns." Name="out_ProcessedOnboarding" Type="OutArgument(sd:DataTable)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>InitializeReportTable_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="16">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="16">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Purpose: Create the empty Processed_Onboarding DataTable used throughout the run.&#xA;Output: out_ProcessedOnboarding.&#xA;Columns: Employee ID, Name, Salary, and QR Code Path.&#xA;Usage: Invoke once during initialization and map the output to the global dt_ProcessedOnboarding variable." DisplayName="Initialize Report Table" sap:VirtualizedContainerService.HintSize="1054,886.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataColumn" Name="dataColumn" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Create Empty DataTable" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_CreateTable">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[out_ProcessedOnboarding]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[New System.Data.DataTable("Processed_Onboarding")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Add Employee ID Column" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_EmployeeId">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataColumn">[dataColumn]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataColumn">[out_ProcessedOnboarding.Columns.Add("Employee ID", GetType(String))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Add Name Column" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_Name">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataColumn">[dataColumn]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataColumn">[out_ProcessedOnboarding.Columns.Add("Name", GetType(String))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Add Salary Column" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_Salary">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataColumn">[dataColumn]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataColumn">[out_ProcessedOnboarding.Columns.Add("Salary", GetType(Decimal))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Add QR Code Path Column" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="Assign_QRPath">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataColumn">[dataColumn]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataColumn">[out_ProcessedOnboarding.Columns.Add("QR Code Path", GetType(String))]</InArgument>
+      </Assign.Value>
+    </Assign>
+  </Sequence>
+</Activity>

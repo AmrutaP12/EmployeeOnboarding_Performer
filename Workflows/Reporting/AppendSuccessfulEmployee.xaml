@@ -1,0 +1,70 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="AppendSuccessfulEmployee" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="io_ProcessedOnboarding" Type="InOutArgument(sd:DataTable)" />
+    <x:Property Name="in_EmployeeID" Type="InArgument(x:String)" />
+    <x:Property Name="in_EmployeeName" Type="InArgument(x:String)" />
+    <x:Property Name="in_EmployeeSalary" Type="InArgument(x:Decimal)" />
+    <x:Property Name="in_QRCodePath" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>AppendSuccessfulEmployee_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="12">
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="16">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Purpose: Add one successfully onboarded employee to the shared reporting DataTable.&#xA;Inputs: Employee ID, name, salary, QR-code path, and io_ProcessedOnboarding.&#xA;Behavior: Validates required values, adds one row in the expected column order, and logs the append.&#xA;Call only after form submission and QR generation both succeed." DisplayName="Append Successful Employee" sap:VirtualizedContainerService.HintSize="1119.6000000000001,1772" sap2010:WorkflowViewState.IdRef="Sequence_Main">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <If Condition="[io_ProcessedOnboarding Is Nothing]" DisplayName="Validate Report DataTable" sap:VirtualizedContainerService.HintSize="451.2,340.8" sap2010:WorkflowViewState.IdRef="If_DataTable">
+      <If.Then>
+        <Throw DisplayName="Throw Missing DataTable" Exception="[New ApplicationException(&quot;Processed onboarding DataTable is not initialized.&quot;)]" sap:VirtualizedContainerService.HintSize="449.6,90.4" sap2010:WorkflowViewState.IdRef="Throw_DataTable" />
+      </If.Then>
+    </If>
+    <If Condition="[String.IsNullOrWhiteSpace(in_EmployeeID)]" DisplayName="Validate Employee ID" sap:VirtualizedContainerService.HintSize="451.2,340.8" sap2010:WorkflowViewState.IdRef="If_EmployeeID">
+      <If.Then>
+        <Throw DisplayName="Throw Missing Employee ID" Exception="[New BusinessRuleException(&quot;Employee ID is missing and cannot be added to the report.&quot;)]" sap:VirtualizedContainerService.HintSize="449.6,90.4" sap2010:WorkflowViewState.IdRef="Throw_EmployeeID" />
+      </If.Then>
+    </If>
+    <If Condition="[String.IsNullOrWhiteSpace(in_EmployeeName)]" DisplayName="Validate Employee Name" sap:VirtualizedContainerService.HintSize="451.2,340.8" sap2010:WorkflowViewState.IdRef="If_EmployeeName">
+      <If.Then>
+        <Throw DisplayName="Throw Missing Employee Name" Exception="[New BusinessRuleException(&quot;Employee name is missing and cannot be added to the report.&quot;)]" sap:VirtualizedContainerService.HintSize="449.6,90.4" sap2010:WorkflowViewState.IdRef="Throw_EmployeeName" />
+      </If.Then>
+    </If>
+    <If Condition="[String.IsNullOrWhiteSpace(in_QRCodePath)]" DisplayName="Validate QR Code Path" sap:VirtualizedContainerService.HintSize="451.2,340.8" sap2010:WorkflowViewState.IdRef="If_QRPath">
+      <If.Then>
+        <Throw DisplayName="Throw Missing QR Path" Exception="[New BusinessRuleException(&quot;QR code path is missing and cannot be added to the report.&quot;)]" sap:VirtualizedContainerService.HintSize="449.6,90.4" sap2010:WorkflowViewState.IdRef="Throw_QRPath" />
+      </If.Then>
+    </If>
+    <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {in_EmployeeID, in_EmployeeName, in_EmployeeSalary, in_QRCodePath}]" DataTable="[io_ProcessedOnboarding]" DisplayName="Add Successful Employee to Report" sap:VirtualizedContainerService.HintSize="451.2,220" sap2010:WorkflowViewState.IdRef="AddDataRow_Employee" />
+    <ui:LogMessage DisplayName="Log Employee Appended" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="Log_Appended" Level="Info" Message="[&quot;Added employee to onboarding report: &quot; + in_EmployeeID + &quot; - &quot; + in_EmployeeName]" />
+  </Sequence>
+</Activity>

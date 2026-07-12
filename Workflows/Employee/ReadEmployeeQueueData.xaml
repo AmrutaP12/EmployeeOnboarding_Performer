@@ -1,0 +1,90 @@
+<Activity x:Class="ReadEmployeeQueueData" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_TransactionItem" Type="InArgument(ui:QueueItem)" />
+    <x:Property Name="out_EmployeeID" Type="OutArgument(x:String)" />
+    <x:Property Name="out_EmployeeName" Type="OutArgument(x:String)" />
+    <x:Property Name="out_EmployeeSalary" Type="OutArgument(x:Decimal)" />
+    <x:Property Name="out_EmployeeAge" Type="OutArgument(x:Int32)" />
+    <x:Property Name="out_QueueReference" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="8">
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.Core</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="16">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Read Employee Queue Data" sap2010:Annotation.AnnotationText="Purpose: Read employee fields from the current Orchestrator queue item.&#xA;Input: in_TransactionItem.&#xA;Outputs: Employee ID, name, salary, age, and any other values required by downstream workflows.&#xA;Validation note: This workflow extracts values only; business validation is handled separately.">
+    <If Condition="[in_TransactionItem Is Nothing]" DisplayName="Validate Transaction Item">
+      <If.Then>
+        <Throw Exception="[New BusinessRuleException(&quot;Transaction item is missing.&quot;)]" />
+      </If.Then>
+    </If>
+    <If Condition="[Not in_TransactionItem.SpecificContent.ContainsKey(&quot;EmployeeID&quot;) OrElse Not in_TransactionItem.SpecificContent.ContainsKey(&quot;EmployeeName&quot;) OrElse Not in_TransactionItem.SpecificContent.ContainsKey(&quot;EmployeeSalary&quot;) OrElse Not in_TransactionItem.SpecificContent.ContainsKey(&quot;EmployeeAge&quot;)]">
+      <If.Then>
+        <Throw Exception="[New BusinessRuleException(&quot;One or more required queue fields are missing: EmployeeID, EmployeeName, EmployeeSalary, EmployeeAge.&quot;)]" />
+      </If.Then>
+    </If>
+    <Assign>
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_EmployeeID]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("EmployeeID").ToString.Trim]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign>
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_EmployeeName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("EmployeeName").ToString.Trim]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign>
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Decimal">[out_EmployeeSalary]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Decimal">[Convert.ToDecimal(in_TransactionItem.SpecificContent("EmployeeSalary"))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign>
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[out_EmployeeAge]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(in_TransactionItem.SpecificContent("EmployeeAge"))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign>
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_QueueReference]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(in_TransactionItem.Reference, String.Empty)]</InArgument>
+      </Assign.Value>
+    </Assign>
+  </Sequence>
+</Activity>
