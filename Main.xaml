@@ -43,12 +43,12 @@
       <x:String>UiPath.Core</x:String>
       <x:String>UiPath.Core.Activities</x:String>
       <x:String>System.Linq.Expressions</x:String>
-      <x:String>GlobalVariablesNamespace</x:String>
-      <x:String>GlobalConstantsNamespace</x:String>
       <x:String>System.ComponentModel</x:String>
       <x:String>UiPath.Activities.System.Queues</x:String>
       <x:String>UiPath.Core.Activities.Orchestrator</x:String>
       <x:String>System.Numerics</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -117,7 +117,7 @@
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <StateMachine InitialState="{x:Reference __ReferenceID3}" sap2010:Annotation.AnnotationText="Employee Onboarding Performer&#xA;Purpose: Orchestrate the complete REFramework lifecycle for high-priority employee onboarding.&#xA;Initialization: Load settings/assets, initialize the report DataTable, prepare applications and folders.&#xA;Processing: Retrieve queue transactions and execute Process.xaml for each item.&#xA;End Process: Calculate remaining normal/low queue count, create the Excel report, compress the QRCodes folder, send the Gmail summary, and close applications." DisplayName="General Business Process" sap:VirtualizedContainerService.HintSize="900.8000000000001,472" sap2010:WorkflowViewState.IdRef="StateMachine_1">
+  <StateMachine InitialState="{x:Reference __ReferenceID3}" sap2010:Annotation.AnnotationText="Employee Onboarding Performer&#xA;Purpose: Orchestrate the complete REFramework lifecycle for high-priority employee onboarding.&#xA;Initialization: Load settings/assets, initialize the report DataTable, prepare applications and folders.&#xA;Processing: Retrieve queue transactions and execute Process.xaml for each item.&#xA;End Process: Calculate remaining normal/low queue count, create the Excel report, compress the QRCodes folder, send the Gmail summary, and close applications." DisplayName="General Business Process" sap:VirtualizedContainerService.HintSize="900.8000000000001,434.4" sap2010:WorkflowViewState.IdRef="StateMachine_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -886,7 +886,7 @@
                                               </scg:Dictionary>
                                             </sap:WorkflowViewStateService.ViewState>
                                             <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_37" Message="[Config(&quot;OrchestratorQueueName&quot;).ToString()]" />
-                                            <If Condition="[dt_ProcessedOnboarding IsNot Nothing AndAlso&#xD;&#xA;dt_ProcessedOnboarding.Rows.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="451.2,1146.4" sap2010:WorkflowViewState.IdRef="If_16">
+                                            <If Condition="[GlobalVariablesNamespace.GlobalVariables.dt_ProcessedOnboarding IsNot Nothing AndAlso&#xD;&#xA;GlobalVariablesNamespace.GlobalVariables.dt_ProcessedOnboarding.Rows.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="451.2,1146.4" sap2010:WorkflowViewState.IdRef="If_16">
                                               <If.Then>
                                                 <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,927.2" sap2010:WorkflowViewState.IdRef="Sequence_61">
                                                   <sap:WorkflowViewStateService.ViewState>
